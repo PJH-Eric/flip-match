@@ -645,6 +645,7 @@
     "game.go": "开始！",
     "game.secs": function (p) { return p.n + " 秒"; },
     "game.turnTag": "回合中",
+    "game.missChip": function (p) { return "翻错 " + p.n; },
     "game.stat": function (p) { return "配对 " + p.a + "／" + p.b + "　翻牌 " + p.moves + " 次　" + p.time; },
     "game.yourTurn": "轮到你了！",
     "game.oppTurn": "对手回合…",
