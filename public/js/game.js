@@ -181,19 +181,20 @@
     renderFeed();
   }
 
-  /* 倒數旁的狀態晶片：記憶時顯示配對進度，翻牌開始後同一位置改顯翻錯次數（寬度固定，格子不跳動） */
+  /* 倒數旁的狀態晶片：單機全程只顯示配對進度（翻錯次數放底部狀態列，記憶切到翻牌時兩處都不跳動）；
+     對電腦／線上的底部是回合提示，故翻牌開始後晶片仍改顯翻錯次數（寬度固定，格子不跳動） */
   function updateChip() {
     if (!el.chip || !S) return;
-    var mem = S.phase === 'memory' || S.phase === 'init';
-    el.chip.textContent = mem
-      ? T('game.progress', { a: S.matchedCount / 2, b: S.layout.length / 2 })
-      : T('game.missChip', { n: S.misses });
-    el.chip.classList.toggle('miss', !mem);
+    var showMiss = S.mode !== 'solo' && S.phase !== 'memory' && S.phase !== 'init';
+    el.chip.textContent = showMiss
+      ? T('game.missChip', { n: S.misses })
+      : T('game.progress', { a: S.matchedCount / 2, b: S.layout.length / 2 });
+    el.chip.classList.toggle('miss', showMiss);
   }
   function updateStat() {
     updateChip();
     if (S.mode === 'solo') {
-      el.stat.textContent = T('game.stat', { a: S.matchedCount / 2, b: S.layout.length / 2, moves: S.moves, time: fmt(S.elapsed()) });
+      el.stat.textContent = T('game.stat', { n: S.misses, moves: S.moves, time: fmt(S.elapsed()) });
     } else {
       var me = S.me();
       el.stat.textContent = T(me && S.players[S.cur] === me ? 'game.yourTurn' : 'game.oppTurn');
