@@ -229,4 +229,6 @@ assert.ok(serverSource.includes('function pruneEmptyRooms') && serverSource.incl
 assert.ok(serverSource.includes("r.cur = r.first === 'guest'"), '伺服器必須依房主設定決定先手');
 assert.ok(serverSource.includes("case 'start':") && serverSource.includes('r.players[0] !== cl') && serverSource.includes('r.players[1].ready'), '伺服器必須只允許房主在對手 ready 後開始遊戲');
 
+assert.ok(gameSource.includes('function updateChip') && gameSource.includes('S.misses++') && styleSource.includes('.hudchip{') && styleSource.includes('.card.matched .fc.front{filter:saturate'), '倒數旁晶片必須在記憶時顯示配對、翻牌時顯示翻錯，成功的牌降彩度'+'');
+
 console.log('PASS：頁面資源、十套牌組、數字範圍與單機入口均正確');

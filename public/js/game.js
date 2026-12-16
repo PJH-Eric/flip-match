@@ -28,7 +28,7 @@
     el.scorebar = q('scorebar'); el.fill = q('timer-fill'); el.tnum = q('timer-num');
     el.tbar = document.querySelector('.timerbar'); el.overlay = q('overlay');
     el.ovtxt = q('ov-txt'); el.ovnum = q('ov-num'); el.toast = q('toast');
-    el.hintBtn = q('b-hint'); el.hintLeft = q('hint-left'); el.stat = q('statline');
+    el.chip = q('hud-chip'); el.hintBtn = q('b-hint'); el.hintLeft = q('hint-left'); el.stat = q('statline');
     el.mode = q('g-mode'); el.diff = q('g-diff'); el.deckName = q('g-deck');
     el.onlineTools = q('online-tools'); el.summaryProgress = q('summary-progress');
     el.summaryPlayers = q('summary-players'); el.summaryFeed = q('summary-feed');
@@ -181,7 +181,17 @@
     renderFeed();
   }
 
+  /* 倒數旁的狀態晶片：記憶時顯示配對進度，翻牌開始後同一位置改顯翻錯次數（寬度固定，格子不跳動） */
+  function updateChip() {
+    if (!el.chip || !S) return;
+    var mem = S.phase === 'memory' || S.phase === 'init';
+    el.chip.textContent = mem
+      ? T('game.progress', { a: S.matchedCount / 2, b: S.layout.length / 2 })
+      : T('game.missChip', { n: S.misses });
+    el.chip.classList.toggle('miss', !mem);
+  }
   function updateStat() {
+    updateChip();
     if (S.mode === 'solo') {
       el.stat.textContent = T('game.stat', { a: S.matchedCount / 2, b: S.layout.length / 2, moves: S.moves, time: fmt(S.elapsed()) });
     } else {
@@ -199,7 +209,7 @@
 
   /* ---------------- 記憶時間 ---------------- */
   function beginMemory() {
-    S.phase = 'memory';
+    S.phase = 'memory'; updateChip();
     summaryEvent('game.ev.memory');
     for (var i = 0; i < S.cards.length; i++) S.cards[i].classList.add('open');
     if (S.ai) S.ai.observeAll(S.layout);
@@ -348,6 +358,7 @@
       w.Sound.play('match');
       w.Sound.vibrate([12, 35, 12]);
     } else {
+      S.misses++;
       S.cards[a].classList.add('wrong'); S.cards[b].classList.add('wrong');
       w.Sound.play('wrong');
       w.Sound.vibrate(35);
@@ -455,7 +466,7 @@
       layout: cfg.layout || makeLayout(cfg.size, cfg.deck),
       matched: [], matchedCount: 0, open: [], cur: cfg.cur || 0,
       players: cfg.players, meId: cfg.meId, scores: {}, hints: {},
-      moves: 0, timeouts: 0, phase: 'init', busy: false,
+      moves: 0, misses: 0, timeouts: 0, phase: 'init', busy: false,
       turnStart: 0, pausedAt: 0, playStart: 0,
       ai: null,
       summaryFeed: [],
