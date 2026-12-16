@@ -16,6 +16,9 @@ for (const source of scriptSources.filter((source) => source !== sharedRouter)) 
   assert.ok(fs.existsSync(path.join(publicDir, source)), `找不到 index.html 引用的程式：${source}`);
 }
 
+assert.ok(/class="panel-foot setup-dock"[\s\S]*id="b-start"/.test(html), "單機設定頁需有固定底列開始鍵");
+assert.ok(read(path.join(publicDir, "css", "style.css")).includes("#s-setup .setup-dock"), "固定底列樣式不可遺失");
+
 const sandbox = {
   console,
   document: {},

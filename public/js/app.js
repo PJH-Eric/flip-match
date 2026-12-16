@@ -224,7 +224,26 @@
     markRow(q('opt-size'), opt.size);
     markRow(q('opt-deck'), opt.deck);
     go('s-setup');
+    syncSetupStart();
   }
+
+  /* 設定頁底部：開始鍵標示目前棋盤，並以目前視窗估算「實際卡片尺寸」預覽 */
+  var SETUP_DIMS = { 4: [4, 4], 5: [4, 6], 6: [6, 6], 7: [6, 8], 8: [6, 10] };
+  var SETUP_GAPS = { 4: 10, 5: 8, 6: 7, 7: 6, 8: 5 };
+  function syncSetupStart() {
+    var d = SETUP_DIMS[opt.size] || [4, 4], land = window.innerWidth > window.innerHeight * 1.05;
+    var cols = land ? d[1] : d[0], rows = land ? d[0] : d[1], gap = SETUP_GAPS[opt.size] || 8;
+    var availW = window.innerWidth - 16, availH = window.innerHeight - (land ? 120 : 210);
+    var cell = Math.floor(Math.max(20, Math.min((availW - gap * (cols - 1)) / cols, (availH - gap * (rows - 1)) / rows, 160)));
+    var lab = q('b-start-label'), card = q('cp-card'), px = q('cp-px'), deck = w.DECKS && w.DECKS[opt.deck];
+    if (lab) lab.textContent = T('setup.startSize', { size: cols + '×' + rows });
+    if (px) px.textContent = T('setup.cardPx', { px: cell });
+    if (card && deck && deck.icons && deck.icons.length) {
+      card.innerHTML = '<svg viewBox="0 0 100 100">' + deck.icons[0].svg + '</svg>';
+      card.style.setProperty('--cp', Math.min(48, Math.max(24, Math.round(cell * 0.6))) + 'px');
+    }
+  }
+  window.addEventListener('resize', function () { if (cur === 's-setup') syncSetupStart(); });
 
   function startLocal() {
     GameAnalytics.start({ mode: 'solo', difficulty: String(opt.size), players: 1 });
@@ -390,7 +409,7 @@
     syncLobbyLink();
     applyMotion();
     w.UI.decorateAll();
-    buildDeckRow(q('opt-deck'), function (v) { opt.deck = v; saveOpt(); markRow(q('opt-deck'), v); });
+    buildDeckRow(q('opt-deck'), function (v) { opt.deck = v; saveOpt(); markRow(q('opt-deck'), v); syncSetupStart(); });
     buildDeckRow(q('ropt-deck'), function (v) { if (room && room.hostId === w.Net.id()) w.Net.setopt(room.size, v, room.first); });
     markRow(q('opt-size'), opt.size);
     markRow(q('opt-deck'), opt.deck);
@@ -407,7 +426,7 @@
 
     q('opt-size').onclick = function (e) {
       var b = e.target.closest('.optcard'); if (!b) return;
-      w.Sound.play('click'); opt.size = +b.getAttribute('data-v'); saveOpt(); markRow(q('opt-size'), opt.size);
+      w.Sound.play('click'); opt.size = +b.getAttribute('data-v'); saveOpt(); markRow(q('opt-size'), opt.size); syncSetupStart();
     };
     q('ropt-size').onclick = function (e) {
       var b = e.target.closest('.optcard'); if (!b || !room || room.hostId !== w.Net.id()) return;
@@ -662,9 +681,10 @@
     w.I18N.onChange(function () {
       q('logo').innerHTML = w.UI.logo();
       syncLobbyLink();
-      buildDeckRow(q('opt-deck'), function (v) { opt.deck = v; saveOpt(); markRow(q('opt-deck'), v); });
+      buildDeckRow(q('opt-deck'), function (v) { opt.deck = v; saveOpt(); markRow(q('opt-deck'), v); syncSetupStart(); });
       buildDeckRow(q('ropt-deck'), function (v) { if (room && room.hostId === w.Net.id()) w.Net.setopt(room.size, v, room.first); });
       markRow(q('opt-deck'), opt.deck);
+      syncSetupStart();
       if (room) markRow(q('ropt-deck'), room.deck);
       syncSettings();
       renderConn();

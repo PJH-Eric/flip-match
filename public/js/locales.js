@@ -87,6 +87,8 @@
     'setup.rule.7': '記憶 25 秒\n提示 2 次',
     'setup.rule.8': '記憶 30 秒\n提示 3 次',
     'setup.start': '開始遊戲 ▶',
+    'setup.startSize': '開始 {size} ▶',
+    'setup.cardPx': '約 {px}px',
 
     'deck.mixed': '混合',
     'deck.animals': '動物',
@@ -316,6 +318,8 @@
     'setup.rule.7': 'Memorize 25s\n2 hints',
     'setup.rule.8': 'Memorize 30s\n3 hints',
     'setup.start': 'Start ▶',
+    'setup.startSize': 'Start {size} ▶',
+    'setup.cardPx': '~{px}px',
 
     'deck.mixed': 'Mixed',
     'deck.animals': 'Animals',
@@ -553,6 +557,8 @@
     "setup.rule.7": "记忆 25 秒\n提示 2 次",
     "setup.rule.8": "记忆 30 秒\n提示 3 次",
     "setup.start": "开始游戏 ▶",
+    "setup.startSize": "开始 {size} ▶",
+    "setup.cardPx": "约 {px}px",
     "deck.mixed": "混合",
     "deck.animals": "动物",
     "deck.vehicles": "交通工具",

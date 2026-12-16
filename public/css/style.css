@@ -668,3 +668,30 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
   }
   .home-support [aria-hidden="true"]:not(svg) { font-size: 1rem; }
 }
+
+/* ux1216：單機設定頁固定底列（開始鍵常駐首屏，內容底部留白讓最後一排牌組能捲到按鈕上方） */
+.card-preview{display:none}
+@media (max-width:820px), (max-height:700px){
+  #s-setup .panel{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #s-setup .setup-dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    background:var(--paper);border-top:3px solid var(--ink);box-shadow:0 -6px 16px rgba(91,70,54,.14);
+  }
+  #s-setup .setup-dock .btn3d.big{flex:1 1 auto;max-width:420px;min-height:56px;padding:10px 20px calc(10px + var(--d));--d:6px;font-size:1.1rem}
+  #s-setup .card-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 56px;min-height:52px;color:var(--ink-soft);font-size:.7rem;font-weight:700;line-height:1}
+  #s-setup .cp-card{--cp:40px;width:var(--cp);height:var(--cp);padding:3px;background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 rgba(91,70,54,.16);display:flex}
+  #s-setup .cp-card svg{width:100%;height:100%}
+  #s-setup .cp-px{white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:450px){
+  #s-setup .panel{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #s-setup .setup-dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #s-setup .setup-dock .btn3d.big{min-height:52px}
+}
+@media (max-width:560px){
+  #opt-size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #opt-size .optcard{min-width:0;min-height:68px;padding:8px 4px}
+  #opt-size .optcard .s{font-size:1.2rem}
+}
