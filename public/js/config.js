@@ -25,5 +25,6 @@
                  /^\d+\.\d+\.\d+\.\d+$/.test(h));
 
   // 空字串代表「連開啟這個網頁的同一台主機」
+  w.FLIP_MATCH_LOCAL = isLocal;
   w.FLIP_MATCH_SERVER = isLocal ? '' : REMOTE;
 })(window);

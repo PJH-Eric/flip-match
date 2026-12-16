@@ -31,7 +31,15 @@
     return m ? T('lobby.roomOf', { name: m[1] }) : String(name || '');
   }
   var noteState = { k: 'lobby.note' }, sysState = null, connState = 'connecting', lastRooms = null, lastRes = null;
-  function renderNote() { var el = q('lobby-note'); if (el) el.textContent = stateText(noteState); }
+  function renderNote() {
+    var el = q('lobby-note');
+    if (!el) return;
+    var text = stateText(noteState);
+    /* 「同一個 Wi-Fi」說明只適用本機／區網版；線上正式站不顯示 */
+    var lanOnly = noteState && noteState.k === 'lobby.note' && !w.FLIP_MATCH_LOCAL;
+    el.textContent = lanOnly ? '' : text;
+    el.hidden = lanOnly || !text;
+  }
   function setNote(st) { noteState = st; renderNote(); }
   function renderSys() { var el = q('sysline'); if (el) el.textContent = stateText(sysState); }
   function setSys(st) { sysState = st; renderSys(); }
@@ -111,10 +119,15 @@
     w.Sound.play('click');
     var n = w.Net.savedName();
     if (n) q('nickname').value = n;
-    q('invite-join').hidden = !inviteRoomId;
+    paintInvite();
     setNote({ k: inviteRoomId ? 'lobby.noteInvite' : 'lobby.note' });
     go('s-lobby');
     w.Net.connect();
+  }
+
+  function paintInvite() {
+    q('invite-join').hidden = !inviteRoomId;
+    q('invite-room').textContent = inviteRoomId ? T('lobby.inviteRoom', { id: inviteRoomId }) : '';
   }
 
   function joinInviteRoom() {
@@ -617,7 +630,7 @@
     });
     w.Net.on('joined', function () {
       inviteRoomId = '';
-      q('invite-join').hidden = true;
+      paintInvite();
       clearChatLogs();
       setSys(null);
       go('s-room');
@@ -633,7 +646,7 @@
       var inviteError = !!inviteRoomId;
       if (inviteError) {
         inviteRoomId = '';
-        q('invite-join').hidden = true;
+        paintInvite();
         setNote({ k: 'lobby.inviteFailed' });
       }
       showRoomNotice(srvState(m));
@@ -689,6 +702,7 @@
       syncSettings();
       renderConn();
       renderNote();
+      paintInvite();
       renderSys();
       if (cur === 's-rank') renderRank();
       if (lastRes) renderResult();
