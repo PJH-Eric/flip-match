@@ -714,3 +714,20 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
 @media (orientation:landscape) and (min-height:360px) and (max-height:520px){
   #s-game:has(.board[data-size="6"]) .gamebody{flex:1 1 0;min-height:0}
 }
+
+/* 手機橫向單機：離開、玩家分數、配對進度與倒數、提示與統計集中到左側欄，
+   盤面獨佔右側整個高度（只避開右上角設定鈕），卡片不再被上下列擠小 */
+@media (orientation:landscape) and (max-height:520px){
+  #s-game.active:not(.online-mode){display:grid;grid-template-columns:clamp(150px,30vw,210px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:6px;overflow:hidden}
+  #s-game:not(.online-mode) .gbar{grid-column:1;grid-row:1;flex-wrap:wrap;gap:2px 6px;padding:6px 0 0 8px}
+  #s-game:not(.online-mode) .gmeta{flex:1 1 100%;text-align:left;font-size:.74rem}
+  #s-game:not(.online-mode) .scorebar{grid-column:1;grid-row:2;justify-content:flex-start;padding:6px 0 0 8px}
+  #s-game:not(.online-mode) .timerrow{grid-column:1;grid-row:3;width:auto;margin:8px 0 0 8px;flex-direction:column;align-items:stretch;gap:5px}
+  #s-game:not(.online-mode) .timerrow .timerbar{width:100%;margin:0}
+  #s-game:not(.online-mode) .gfoot{grid-column:1;grid-row:5;flex-direction:column;align-items:flex-start;gap:4px;min-height:0;padding:0 0 6px 8px}
+  #s-game:not(.online-mode) .statline{flex:none;text-align:left;font-size:.74rem;white-space:nowrap}
+  #s-game:not(.online-mode) .gamebody{grid-column:2;grid-row:1 / -1;flex:none;height:auto;min-height:0;padding:6px var(--fab-zone) 6px 0}
+  #s-game:not(.online-mode) .boardwrap{height:100%}
+  #s-game:not(.online-mode) .overlay.peek{top:0;bottom:0;left:0;right:auto;height:auto;align-items:flex-start;justify-content:flex-start}
+  #s-game:not(.online-mode) .overlay.peek .ovbox{margin:162px 0 0 8px;width:calc(clamp(150px,30vw,210px) - 8px);max-width:none;justify-content:center;padding:2px 10px 4px;gap:10px}
+}
